@@ -2,6 +2,11 @@
 
 Laborator de Sisteme Încorporate pentru studenții de la Automatică și Informatică Aplicată, Facultatea de Automatică, Calculatoare și Electronică, Universitatea din Craiova.
 
+Studenti: Caragea Dennis
+          David Eduard
+Grupa: 3.3A
+Specializare: Automatica si Informatica Aplicata
+
 Dacă ești student: forkuiește acest repository și folosește-l pentru laboratoare, teme și curs.
 
 Ai găsit un bug sau vrei să contribui? Deschide un issue și/sau trimite un pull request.
