@@ -6,7 +6,7 @@ F_CPU = 16000000UL
 
 # Programmer Settings
 PROGRAMMER = arduino
-PORT = /dev/cu.usbserial-2140
+PORT = COM12
 BAUD = 57600
 # BAUD = 115200
 
@@ -25,6 +25,10 @@ BINDIR = bin
 # Compiler Flags
 CFLAGS = -mmcu=$(MCU) -DF_CPU=$(F_CPU) -Os -Wall -Wextra -std=gnu99
 CFLAGS += -I. -Idrivers/gpio -Idrivers/interrupt -Idrivers/timer -Idrivers/eeprom -Idrivers/adc -Ibsp -Iutils -Idrivers/usart
+CFLAGS += -Idrivers/i2c -Idrivers/lcd -Idrivers/thermistor
+
+# Linker Flags
+LDFLAGS = -lm
 
 ifeq ($(BOARD), nano)
     CFLAGS += -DBOARD_NANO
@@ -35,7 +39,20 @@ else
 endif
 
 # Source Files
-SRC = src/main.c drivers/gpio/gpio.c drivers/interrupt/external_interrupt.c drivers/timer/timer0.c drivers/timer/timer1.c drivers/timer/timer2.c drivers/pwm/pwm.c drivers/eeprom/eeprom.c drivers/adc/adc.c utils/delay.c  drivers/usart/usart.c
+SRC = src/main.c \
+      drivers/gpio/gpio.c \
+      drivers/interrupt/external_interrupt.c \
+      drivers/timer/timer0.c \
+      drivers/timer/timer1.c \
+      drivers/timer/timer2.c \
+      drivers/pwm/pwm.c \
+      drivers/eeprom/eeprom.c \
+      drivers/adc/adc.c \
+      drivers/i2c/i2c.c \
+      drivers/lcd/lcd_i2c.c \
+      drivers/thermistor/thermistor.c \
+      utils/delay.c \
+      drivers/usart/usart.c
 
 # Object Files
 # Replace .c extension with .o and prepend OBJDIR, keeping directory structure
@@ -56,10 +73,13 @@ directories:
 	@mkdir -p $(OBJDIR)/drivers/eeprom
 	@mkdir -p $(OBJDIR)/drivers/adc
 	@mkdir -p $(OBJDIR)/drivers/usart
+	@mkdir -p $(OBJDIR)/drivers/i2c
+	@mkdir -p $(OBJDIR)/drivers/lcd
+	@mkdir -p $(OBJDIR)/drivers/thermistor
 	@mkdir -p $(OBJDIR)/utils
 
 $(TARGET).elf: $(OBJ)
-	$(CC) $(CFLAGS) -o $@ $^
+	$(CC) $(CFLAGS) -o $@ $^ $(LDFLAGS)
 
 $(TARGET).hex: $(TARGET).elf
 	$(OBJCOPY) -O ihex -R .eeprom $< $@
